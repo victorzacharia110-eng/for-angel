@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Angel | From Victor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --rose: #e86a7a;
+        --rose-deep: #c94f63;
+        --blush: #fde8ec;
+        --cream: #fff9f7;
+        --wine: #5a2230;
+        --gold: #e8c9a0;
+        --shadow: rgba(90, 34, 48, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        color: var(--wine);
+        background: radial-gradient(
+          ellipse at top,
+          #fff1f3 0%,
+          #f9dfe5 40%,
+          #f3d0d8 100%
+        );
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Floating hearts background */
+      .hearts-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .heart {
+        position: absolute;
+        bottom: -60px;
+        color: rgba(232, 106, 122, 0.25);
+        font-size: 24px;
+        animation: floatUp linear infinite;
+        filter: blur(0.5px);
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) rotate(0deg) scale(1);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-115vh) rotate(360deg) scale(1.3);
+          opacity: 0;
+        }
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 48px 24px 64px;
+      }
+
+      /* Hero */
+      .hero {
+        text-align: center;
+        padding: 40px 16px 24px;
+      }
+      .eyebrow {
+        font-size: 13px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--rose-deep);
+        margin-bottom: 14px;
+        font-weight: 500;
+      }
+      .hero h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(52px, 9vw, 96px);
+        color: var(--rose-deep);
+        line-height: 1.1;
+        margin-bottom: 18px;
+        text-shadow: 2px 4px 18px rgba(201, 79, 99, 0.18);
+      }
+      .hero .subtitle {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(18px, 2.8vw, 26px);
+        font-style: italic;
+        color: #7a3f4c;
+        max-width: 680px;
+        margin: 0 auto 10px;
+        line-height: 1.7;
+      }
+      .divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin: 28px auto;
+        color: var(--rose);
+        font-size: 20px;
+      }
+      .divider span.line {
+        display: block;
+        height: 1px;
+        width: 120px;
+        background: linear-gradient(to right, transparent, var(--rose));
+      }
+      .divider span.line.right {
+        background: linear-gradient(to left, transparent, var(--rose));
+      }
+
+      /* 3D Carousel */
+      .gallery-section {
+        margin: 30px auto 20px;
+        text-align: center;
+      }
+      .section-label {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        color: var(--wine);
+        margin-bottom: 8px;
+      }
+      .section-note {
+        font-size: 14px;
+        color: #8a5a66;
+        margin-bottom: 28px;
+        font-weight: 300;
+      }
+      .scene {
+        width: 100%;
+        height: 420px;
+        perspective: 1100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .carousel {
+        width: 260px;
+        height: 340px;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: spin 28s linear infinite;
+      }
+      .scene:hover .carousel {
+        animation-play-state: paused;
+      }
+      @keyframes spin {
+        from {
+          transform: rotateY(0deg);
+        }
+        to {
+          transform: rotateY(-360deg);
+        }
+      }
+      .carousel-card {
+        position: absolute;
+        width: 260px;
+        height: 340px;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px var(--shadow);
+        border: 6px solid #fff;
+        background: #fff;
+        backface-visibility: visible;
+        transition: box-shadow 0.3s ease;
+      }
+      .carousel-card:hover {
+        box-shadow: 0 24px 50px rgba(90, 34, 48, 0.32);
+      }
+      .carousel-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .carousel-card .caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 40px 14px 14px;
+        background: linear-gradient(
+          to top,
+          rgba(90, 34, 48, 0.75),
+          transparent
+        );
+        color: #fff;
+        font-family: "Playfair Display", serif;
+        font-size: 15px;
+        font-style: italic;
+        letter-spacing: 0.3px;
+      }
+      /* 6 cards positioned in a ring */
+      .carousel-card:nth-child(1) {
+        transform: rotateY(0deg) translateZ(320px);
+      }
+      .carousel-card:nth-child(2) {
+        transform: rotateY(60deg) translateZ(320px);
+      }
+      .carousel-card:nth-child(3) {
+        transform: rotateY(120deg) translateZ(320px);
+      }
+      .carousel-card:nth-child(4) {
+        transform: rotateY(180deg) translateZ(320px);
+      }
+      .carousel-card:nth-child(5) {
+        transform: rotateY(240deg) translateZ(320px);
+      }
+      .carousel-card:nth-child(6) {
+        transform: rotateY(300deg) translateZ(320px);
+      }
+
+      .carousel-base {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 420px;
+        height: 40px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(90, 34, 48, 0.18) 0%,
+          transparent 70%
+        );
+        filter: blur(4px);
+        z-index: -1;
+      }
+
+      /* Message card */
+      .message-card {
+        margin: 50px auto 10px;
+        max-width: 760px;
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(232, 106, 122, 0.2);
+        border-radius: 24px;
+        padding: 44px 40px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(90, 34, 48, 0.1);
+        position: relative;
+      }
+      .message-card .corner {
+        position: absolute;
+        font-size: 28px;
+        color: rgba(232, 106, 122, 0.35);
+        font-family: "Great Vibes", cursive;
+        line-height: 1;
+      }
+      .message-card .corner.tl {
+        top: 16px;
+        left: 20px;
+      }
+      .message-card .corner.tr {
+        top: 16px;
+        right: 20px;
+      }
+      .message-card .corner.bl {
+        bottom: 16px;
+        left: 20px;
+      }
+      .message-card .corner.br {
+        bottom: 16px;
+        right: 20px;
+      }
+
+      .message-card h2 {
+        font-family: "Great Vibes", cursive;
+        font-size: 46px;
+        color: var(--rose-deep);
+        margin-bottom: 18px;
+      }
+      .message-card p {
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        line-height: 1.9;
+        color: #6a3a46;
+        margin-bottom: 16px;
+      }
+      .message-card p:last-of-type {
+        margin-bottom: 0;
+      }
+      .signature {
+        margin-top: 28px;
+        font-family: "Great Vibes", cursive;
+        font-size: 34px;
+        color: var(--rose);
+      }
+
+      /* Promise pills */
+      .promises {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin: 36px auto 10px;
+        max-width: 860px;
+      }
+      .promise {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(232, 106, 122, 0.25);
+        color: #7a3f4c;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-size: 14px;
+        box-shadow: 0 4px 12px rgba(90, 34, 48, 0.06);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .promise:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(90, 34, 48, 0.12);
+      }
+      .promise .icon {
+        margin-right: 6px;
+      }
+
+      /* Reveal button */
+      .reveal-wrap {
+        text-align: center;
+        margin: 40px 0 10px;
+      }
+      .reveal-btn {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+        color: #fff;
+        border: none;
+        padding: 16px 38px;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 10px 24px rgba(201, 79, 99, 0.35);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .reveal-btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 14px 30px rgba(201, 79, 99, 0.42);
+      }
+      .hidden-note {
+        max-width: 640px;
+        margin: 22px auto 0;
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-style: italic;
+        color: var(--rose-deep);
+        line-height: 1.8;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+        min-height: 1.8em;
+      }
+      .hidden-note.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        font-size: 13px;
+        color: #a06a76;
+        letter-spacing: 1px;
+      }
+      footer .heart-icon {
+        color: var(--rose);
+        display: inline-block;
+        animation: beat 1.2s ease-in-out infinite;
+      }
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.25);
+        }
+        40% {
+          transform: scale(1);
+        }
+        60% {
+          transform: scale(1.18);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 800px) {
+        .scene {
+          height: 360px;
+          perspective: 900px;
+        }
+        .carousel {
+          width: 210px;
+          height: 280px;
+        }
+        .carousel-card {
+          width: 210px;
+          height: 280px;
+        }
+        .carousel-card:nth-child(1) {
+          transform: rotateY(0deg) translateZ(240px);
+        }
+        .carousel-card:nth-child(2) {
+          transform: rotateY(60deg) translateZ(240px);
+        }
+        .carousel-card:nth-child(3) {
+          transform: rotateY(120deg) translateZ(240px);
+        }
+        .carousel-card:nth-child(4) {
+          transform: rotateY(180deg) translateZ(240px);
+        }
+        .carousel-card:nth-child(5) {
+          transform: rotateY(240deg) translateZ(240px);
+        }
+        .carousel-card:nth-child(6) {
+          transform: rotateY(300deg) translateZ(240px);
+        }
+        .carousel-base {
+          width: 300px;
+        }
+        .message-card {
+          padding: 34px 24px;
+        }
+      }
+      @media (max-width: 520px) {
+        .scene {
+          height: 320px;
+          perspective: 700px;
+        }
+        .carousel {
+          width: 170px;
+          height: 240px;
+        }
+        .carousel-card {
+          width: 170px;
+          height: 240px;
+          border-width: 4px;
+        }
+        .carousel-card:nth-child(1) {
+          transform: rotateY(0deg) translateZ(190px);
+        }
+        .carousel-card:nth-child(2) {
+          transform: rotateY(60deg) translateZ(190px);
+        }
+        .carousel-card:nth-child(3) {
+          transform: rotateY(120deg) translateZ(190px);
+        }
+        .carousel-card:nth-child(4) {
+          transform: rotateY(180deg) translateZ(190px);
+        }
+        .carousel-card:nth-child(5) {
+          transform: rotateY(240deg) translateZ(190px);
+        }
+        .carousel-card:nth-child(6) {
+          transform: rotateY(300deg) translateZ(190px);
+        }
+        .carousel-base {
+          width: 220px;
+        }
+        .message-card p {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating hearts -->
+    <div class="hearts-bg" aria-hidden="true">
+      <span
+        class="heart"
+        style="
+          left: 5%;
+          font-size: 22px;
+          animation-duration: 14s;
+          animation-delay: 0s;
+        "
+        >&#10084;</span
+      >
+      <span
+        class="heart"
+        style="
+          left: 12%;
+          font-size: 16px;
+          animation-duration: 18s;
+          animation-delay: 2s;
+        "
+        >&#10084;</span
+      >
+      <span
+        class="heart"
+        style="
+          left: 22%;
+          font-size: 28px;
+          animation-duration: 16s;
+          animation-delay: 5s;
+        "
+        >&#10084;</span
+      >
+      <span
+        class="heart"
+        style="
+          left: 35%;
+          font-size: 14px;
+          animation-duration: 20s;
+          animation-delay: 1s;
+        "
+        >&#10084;</span
+      >
+      <span
+        class="heart"
+        style="
+          left: 45%;
+          font-size: 24px;
+          animation-duration: 15s;
+          animation-delay: 7s;
+        "
+        >&#10084;</span
+      >
+      <span
+        class="heart"
+        style="
+          left: 55%;
+          font-size: 18px;
+          animation-duration: 19s;
+          animation-delay: 3s;
+        "
+        >&#10084;</span
+      >
+      <span
+        class="heart"
+        style="
+          left: 65%;
+          font-size: 30px;
+          animation-duration: 17s;
+          animation-delay: 9s;
+        "
+        >&#10084;</span
+      >
+      <span
+        class="heart"
+        style="
+          left: 75%;
+          font-size: 15px;
+          animation-duration: 21s;
+          animation-delay: 4s;
+        "
+        >&#10084;</span
+      >
+      <span
+        class="heart"
+        style="
+          left: 85%;
+          font-size: 26px;
+          animation-duration: 14s;
+          animation-delay: 6s;
+        "
+        >&#10084;</span
+      >
+      <span
+        class="heart"
+        style="
+          left: 92%;
+          font-size: 18px;
+          animation-duration: 18s;
+          animation-delay: 8s;
+        "
+        >&#10084;</span
+      >
+    </div>
+
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">A little page made just for you</p>
+        <h1>Hey Angel</h1>
+        <p class="subtitle">
+          Angel, you make everyday moments brighter. I’m really glad to have you in my life,
+          and I wanted to make something small to put a smile on your face.
+        </p>
+        <p class="subtitle" style="font-size:clamp(16px,2.2vw,20px); margin-top:10px; color:#8a4a58;">
+          Thanks for being the kind of person who makes things feel a little lighter and a lot more fun.
+          And honestly, Angel… I love you.
+        </p>
+        <div class="divider" aria-hidden="true">
+          <span class="line"></span>
+          <span>&#10084;</span>
+          <span class="line right"></span>
+        </div>
+      </header>
+      <section class="gallery-section">
+        <h2 class="section-label">Moments That Make Me Smile</h2>
+        <p class="section-note">
+          A little carousel of love, spinning just for you &mdash; hover to
+          pause
+        </p>
+
+        <div class="scene">
+          <div class="carousel">
+            <div class="carousel-card">
+              <img
+                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
+                alt="A romantic bouquet of roses"
+              />
+              <div class="caption">Good vibes, always</div>
+            </div>
+            <div class="carousel-card">
+              <img
+                src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80"
+                alt="Romantic heart lights"
+              />
+              <div class="caption">Better days with you around</div>
+            </div>
+            <div class="carousel-card">
+              <img
+                src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=800&q=80"
+                alt="A couple holding hands at sunset"
+              />
+              <div class="caption">Simple moments, great memories</div>
+            </div>
+            <div class="carousel-card">
+              <img
+                src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80"
+                alt="Romantic love letters and roses"
+              />
+              <div class="caption">Always good company</div>
+            </div>
+            <div class="carousel-card">
+              <img
+                src="https://images.unsplash.com/photo-1470116945706-e6bf5d5a53ca?auto=format&fit=crop&w=800&q=80"
+                alt="Soft romantic flowers"
+              />
+              <div class="caption">You make things brighter</div>
+            </div>
+            <div class="carousel-card">
+              <img
+                src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80"
+                alt="A couple sharing a tender moment"
+              />
+              <div class="caption">Here’s to more good times</div>
+            </div>
+          </div>
+          <div class="carousel-base"></div>
+        </div>
+      </section>
+
+      <section class="message-card">
+        <span class="corner tl">&#10047;</span>
+        <span class="corner tr">&#10047;</span>
+        <span class="corner bl">&#10047;</span>
+        <span class="corner br">&#10047;</span>
+
+        <h2>Hi Angel,</h2>
+        <p>
+          I wanted to make this little page just for you. You’ve got a way of making
+          ordinary days feel a lot better, and I really appreciate having you around.
+          Your laugh, your energy, and the way you are just make things more fun.
+        </p>
+        <p>
+          I like how easy it is to be myself with you. Whether we’re talking, laughing,
+          or just hanging out, time with you is always time well spent. You bring a calm,
+          happy vibe that I don’t take for granted.
+        </p>
+        <p>
+          So this is just a small reminder: you’re appreciated, you’re special to me,
+          and I love you, Angel. Thanks for being you.
+        </p>
+        <div class="signature">
+          With love, Victor &#10084;
+        </div>
+      </section>
+
+      <div class="promises" aria-label="Little promises">
+        <div class="promise">
+          <span class="icon">&#10024;</span>Always in your corner
+        </div>
+        <div class="promise">
+          <span class="icon">&#128516;</span>Here to make you laugh
+        </div>
+        <div class="promise">
+          <span class="icon">&#127775;</span>Grateful for you
+        </div>
+        <div class="promise">
+          <span class="icon">&#129309;</span>Got your back
+        </div>
+        <div class="promise">
+          <span class="icon">&#9728;&#65039;</span>Wishing you good days ahead
+        </div>
+      </div>
+
+      <div class="reveal-wrap">
+        <button class="reveal-btn" id="revealBtn" type="button">
+          Open a little note &#128221;
+        </button>
+        <p class="hidden-note" id="hiddenNote" aria-live="polite"></p>
+      </div>
+
+      <footer>
+        Made by Victor for Angel
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        const notes = [
+          "Angel, you’re genuinely awesome to be around.",
+          "Glad we crossed paths — life’s more fun with you in it.",
+          "You have a way of making a normal day feel better.",
+          "Just wanted to say it simply: I love you, Angel.",
+          "Thanks for being you, Angel. Seriously.",
+          "You bring good energy wherever you go.",
+          "You mean a lot to me, Angel, and I love you.",
+          "You’re one of my favorite people, Angel. — Victor"
+        ];
+        const btn = document.getElementById("revealBtn");
+        const note = document.getElementById("hiddenNote");
+        let last = -1;
+
+        btn.addEventListener("click", function () {
+          let i;
+          do {
+            i = Math.floor(Math.random() * notes.length);
+          } while (i === last && notes.length > 1);
+          last = i;
+          note.classList.remove("show");
+          // small delay so the fade transition re-triggers
+          setTimeout(function () {
+            note.textContent = notes[i];
+            note.classList.add("show");
+          }, 120);
+        });
+      })();
+    </script>
+  </body>
+</html>
