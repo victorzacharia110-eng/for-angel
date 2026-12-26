@@ -811,6 +811,12 @@
       </footer>
     </main>
 
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+      <div class="lightbox-content" id="lightboxContent"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
     <script>
       (function () {
         const notes = [
@@ -840,6 +846,54 @@
             note.classList.add("show");
           }, 120);
         });
+
+      (function () {
+        const lightbox = document.getElementById('lightbox');
+        const content = document.getElementById('lightboxContent');
+        const caption = document.getElementById('lightboxCaption');
+        const closeBtn = document.getElementById('lightboxClose');
+
+        function close() {
+          lightbox.classList.remove('open');
+          lightbox.setAttribute('aria-hidden', 'true');
+          content.innerHTML = '';
+          caption.textContent = '';
+          document.body.style.overflow = '';
+        }
+
+        function openMedia(card) {
+          const img = card.querySelector('img');
+          const video = card.querySelector('video');
+          const cap = card.querySelector('.caption');
+          content.innerHTML = '';
+          if (video) {
+            const source = video.querySelector('source');
+            const src = (source && source.getAttribute('src')) || video.currentSrc || video.src;
+            const v = document.createElement('video');
+            v.src = src;
+            v.controls = true;
+            v.autoplay = true;
+            v.playsInline = true;
+            content.appendChild(v);
+            v.play().catch(function () {});
+          } else if (img) {
+            const i = document.createElement('img');
+            i.src = img.src;
+            i.alt = img.alt || '';
+            content.appendChild(i);
+          }
+          caption.textContent = cap ? cap.textContent.trim() : '';
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+
+        document.querySelectorAll('.carousel-card').forEach(function (card) {
+          card.addEventListener('click', function () { openMedia(card); });
+        });
+        closeBtn.addEventListener('click', close);
+        lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lightbox.classList.contains('open')) close(); });
       })();
     </script>
   </body>
