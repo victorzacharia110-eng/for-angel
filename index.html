@@ -144,8 +144,44 @@
       .section-note {
         font-size: 14px;
         color: #8a5a66;
-        margin-bottom: 28px;
+        margin-bottom: 10px;
         font-weight: 300;
+      }
+      .tap-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 4px auto 24px;
+        background: #fff;
+        color: #c94f63;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        box-shadow: 0 8px 22px rgba(201, 79, 99, 0.18);
+        border: 2px solid rgba(232, 106, 122, 0.28);
+      }
+      .tap-hint .arrow { font-size: 22px; display: inline-block; animation: pointBounce 0.9s ease-in-out infinite; }
+      .tap-hint .arrow.right { animation-delay: 0.25s; }
+      @keyframes pointBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-7px); }
+      }
+      .tap-hint .hint-text { line-height: 1.4; }
+      .tap-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(255,255,255,0.94);
+        color: #c94f63;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        font-family: 'Poppins', sans-serif;
+        box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+        z-index: 2;
+        pointer-events: none;
       }
       .scene {
         width: 100%;
@@ -427,6 +463,107 @@
       }
 
       /* Responsive */
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(35, 10, 18, 0.55);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 18px;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox-panel {
+        width: min(1200px, 96vw);
+        height: 94vh;
+        background: linear-gradient(180deg, #fffaf9 0%, #fff1f4 100%);
+        border-radius: 24px;
+        box-shadow: 0 30px 90px rgba(0,0,0,0.35);
+        border: 1px solid rgba(232, 106, 122, 0.2);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+      }
+      .lightbox-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 20px;
+        background: rgba(255,255,255,0.75);
+        border-bottom: 1px solid rgba(232, 106, 122, 0.15);
+        flex-wrap: wrap;
+      }
+      .lightbox-title { font-family: 'Playfair Display', serif; font-size: 22px; color: #c94f63; }
+      .lightbox-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .lb-btn {
+        background: #fff;
+        color: #5a2230;
+        border: 1px solid rgba(232, 106, 122, 0.28);
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 10px rgba(90,34,48,0.06);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+      .lb-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 16px rgba(90,34,48,0.1); background: #fff7f8; }
+      .lb-close { width: 44px; height: 44px; padding: 0; justify-content: center; font-size: 28px; line-height: 1; color: #c94f63; }
+      .btn-icon { font-size: 15px; line-height: 1; }
+      .lightbox-stage {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: radial-gradient(ellipse at center, #fff 0%, #fdeef1 100%);
+      }
+      .lightbox-content {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lightbox-content img, .lightbox-content video {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 14px;
+        box-shadow: 0 16px 40px rgba(90, 34, 48, 0.2);
+        background: #000;
+      }
+      .lightbox-caption {
+        text-align: center;
+        color: #6a3a46;
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+        padding: 14px 20px 18px;
+        min-height: 1.4em;
+        background: rgba(255,255,255,0.75);
+        border-top: 1px solid rgba(232, 106, 122, 0.12);
+      }
+      @media (max-width: 700px) {
+        .lightbox { padding: 8px; }
+        .lightbox-panel { width: 100%; height: 96vh; border-radius: 18px; }
+        .lightbox-topbar { padding: 12px 14px; }
+        .lightbox-title { font-size: 18px; width: 100%; }
+        .lb-btn { padding: 10px 14px; font-size: 13px; }
+        .lightbox-caption { font-size: 17px; }
+      }
+
       @media (max-width: 800px) {
         .scene {
           height: 360px;
@@ -661,42 +798,48 @@
                 src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
                 alt="A romantic bouquet of roses"
               />
-              <div class="caption">Good vibes, always</div>
+              <div class="tap-badge">Tap to view</div>
+            <div class="caption">Good vibes, always</div>
             </div>
             <div class="carousel-card">
               <img
                 src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80"
                 alt="Romantic heart lights"
               />
-              <div class="caption">Better days with you around</div>
+              <div class="tap-badge">Tap to view</div>
+            <div class="caption">Better days with you around</div>
             </div>
             <div class="carousel-card">
               <img
                 src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=800&q=80"
                 alt="A couple holding hands at sunset"
               />
-              <div class="caption">Simple moments, great memories</div>
+              <div class="tap-badge">Tap to view</div>
+            <div class="caption">Simple moments, great memories</div>
             </div>
             <div class="carousel-card">
               <img
                 src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80"
                 alt="Romantic love letters and roses"
               />
-              <div class="caption">Always good company</div>
+              <div class="tap-badge">Tap to view</div>
+            <div class="caption">Always good company</div>
             </div>
             <div class="carousel-card">
               <img
                 src="https://images.unsplash.com/photo-1470116945706-e6bf5d5a53ca?auto=format&fit=crop&w=800&q=80"
                 alt="Soft romantic flowers"
               />
-              <div class="caption">You make things brighter</div>
+              <div class="tap-badge">Tap to view</div>
+            <div class="caption">You make things brighter</div>
             </div>
             <div class="carousel-card">
               <img
                 src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80"
                 alt="A couple sharing a tender moment"
               />
-              <div class="caption">Here’s to more good times</div>
+              <div class="tap-badge">Tap to view</div>
+            <div class="caption">Here’s to more good times</div>
             </div>
           </div>
           <div class="carousel-base"></div>
@@ -706,6 +849,7 @@
           <section class="gallery-section moments-section">
       <h2 class="section-label">Our Christmas Moments</h2>
       <p class="section-note">Christmas Day, December 25, 2026 &#127876; &mdash; a day I’ll always remember</p>
+      <div class="tap-hint"><span class="arrow">&#128071;</span><span class="hint-text">Tap any video to watch &amp; download</span><span class="arrow right">&#128071;</span></div>
 
       <div class="scene video-scene">
         <div class="carousel video-carousel">
@@ -713,36 +857,42 @@
             <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80">
               <source src="https://cdn.pixabay.com/video/2024/05/25/213616_tiny.mp4" type="video/mp4">
             </video>
+            <div class="tap-badge">Tap to play</div>
             <div class="caption">Christmas magic with you</div>
           </div>
           <div class="carousel-card video-card">
             <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80">
               <source src="https://cdn.pixabay.com/video/2025/03/29/268528_tiny.mp4" type="video/mp4">
             </video>
+            <div class="tap-badge">Tap to play</div>
             <div class="caption">A moment I’ll keep smiling about</div>
           </div>
           <div class="carousel-card video-card">
             <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=800&q=80">
               <source src="https://cdn.pixabay.com/video/2024/05/25/213616_tiny.mp4" type="video/mp4">
             </video>
+            <div class="tap-badge">Tap to play</div>
             <div class="caption">That day felt special</div>
           </div>
           <div class="carousel-card video-card">
             <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=800&q=80">
               <source src="https://cdn.pixabay.com/video/2025/03/29/268528_tiny.mp4" type="video/mp4">
             </video>
+            <div class="tap-badge">Tap to play</div>
             <div class="caption">You + me = a really good day</div>
           </div>
           <div class="carousel-card video-card">
             <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=800&q=80">
               <source src="https://cdn.pixabay.com/video/2024/05/25/213616_tiny.mp4" type="video/mp4">
             </video>
+            <div class="tap-badge">Tap to play</div>
             <div class="caption">So glad it was with you</div>
           </div>
           <div class="carousel-card video-card">
             <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1529973625058-a665431328fb?auto=format&fit=crop&w=800&q=80">
               <source src="https://cdn.pixabay.com/video/2025/03/29/268528_tiny.mp4" type="video/mp4">
             </video>
+            <div class="tap-badge">Tap to play</div>
             <div class="caption">More memories to come, Angel</div>
           </div>
         </div>
@@ -812,9 +962,20 @@
     </main>
 
     <div class="lightbox" id="lightbox" aria-hidden="true">
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
-      <div class="lightbox-content" id="lightboxContent"></div>
-      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Media viewer">
+        <div class="lightbox-topbar">
+          <div class="lightbox-title">&#10084; A special moment for Angel</div>
+          <div class="lightbox-actions">
+            <button class="lb-btn" id="lightboxDownload" type="button"><span class="btn-icon">&#11015;&#65039;</span> Download</button>
+            <button class="lb-btn" id="lightboxShare" type="button"><span class="btn-icon">&#128279;</span> Share</button>
+            <button class="lb-btn lb-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+          </div>
+        </div>
+        <div class="lightbox-stage">
+          <div class="lightbox-content" id="lightboxContent"></div>
+        </div>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
     </div>
 
     <script>
@@ -840,18 +1001,23 @@
           } while (i === last && notes.length > 1);
           last = i;
           note.classList.remove("show");
-          // small delay so the fade transition re-triggers
           setTimeout(function () {
             note.textContent = notes[i];
             note.classList.add("show");
           }, 120);
         });
+      })();
 
       (function () {
         const lightbox = document.getElementById('lightbox');
         const content = document.getElementById('lightboxContent');
         const caption = document.getElementById('lightboxCaption');
         const closeBtn = document.getElementById('lightboxClose');
+        const downloadBtn = document.getElementById('lightboxDownload');
+        const shareBtn = document.getElementById('lightboxShare');
+        let currentSrc = '';
+        let currentType = 'image';
+        let currentCaption = '';
 
         function close() {
           lightbox.classList.remove('open');
@@ -859,6 +1025,7 @@
           content.innerHTML = '';
           caption.textContent = '';
           document.body.style.overflow = '';
+          currentSrc = '';
         }
 
         function openMedia(card) {
@@ -866,33 +1033,101 @@
           const video = card.querySelector('video');
           const cap = card.querySelector('.caption');
           content.innerHTML = '';
+          currentCaption = cap ? cap.textContent.trim() : '';
+
           if (video) {
             const source = video.querySelector('source');
-            const src = (source && source.getAttribute('src')) || video.currentSrc || video.src;
+            currentSrc = (source && source.getAttribute('src')) || video.currentSrc || video.src;
+            currentType = 'video';
             const v = document.createElement('video');
-            v.src = src;
+            v.src = currentSrc;
             v.controls = true;
             v.autoplay = true;
             v.playsInline = true;
+            v.preload = 'auto';
             content.appendChild(v);
             v.play().catch(function () {});
           } else if (img) {
+            currentSrc = img.currentSrc || img.src;
+            currentType = 'image';
             const i = document.createElement('img');
-            i.src = img.src;
-            i.alt = img.alt || '';
+            i.src = currentSrc;
+            i.alt = img.alt || currentCaption || 'Photo';
             content.appendChild(i);
+          } else {
+            return;
           }
-          caption.textContent = cap ? cap.textContent.trim() : '';
+
+          caption.textContent = currentCaption;
           lightbox.classList.add('open');
           lightbox.setAttribute('aria-hidden', 'false');
           document.body.style.overflow = 'hidden';
         }
 
+        async function downloadMedia() {
+          if (!currentSrc) return;
+          const name = (currentCaption || (currentType === 'video' ? 'video' : 'photo'))
+            .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'memory';
+          const ext = currentType === 'video' ? '.mp4' : '.jpg';
+          try {
+            const res = await fetch(currentSrc, { mode: 'cors' });
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = name + ext;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+          } catch (e) {
+            // Fallback: open in new tab so user can save
+            window.open(currentSrc, '_blank', 'noopener');
+          }
+        }
+
+        async function shareMedia() {
+          if (!currentSrc) return;
+          const shareData = {
+            title: 'For Angel',
+            text: currentCaption || 'A special moment for Angel',
+            url: currentSrc
+          };
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (e) {
+              // user cancelled or share failed; fall through to copy
+            }
+          }
+          try {
+            await navigator.clipboard.writeText(currentSrc);
+            shareBtn.textContent = 'Link copied!';
+            setTimeout(function () { shareBtn.innerHTML = '<span class="btn-icon">&#128279;</span> Share'; }, 1600);
+          } catch (e) {
+            window.prompt('Copy this link:', currentSrc);
+          }
+        }
+
         document.querySelectorAll('.carousel-card').forEach(function (card) {
-          card.addEventListener('click', function () { openMedia(card); });
+          card.addEventListener('click', function (e) {
+            e.preventDefault();
+            openMedia(card);
+          });
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMedia(card); }
+          });
         });
+
         closeBtn.addEventListener('click', close);
-        lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
+        downloadBtn.addEventListener('click', downloadMedia);
+        shareBtn.addEventListener('click', shareMedia);
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) close();
+        });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lightbox.classList.contains('open')) close(); });
       })();
     </script>
