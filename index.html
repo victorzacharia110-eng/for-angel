@@ -248,6 +248,23 @@
         z-index: -1;
       }
 
+      /* Video carousel */
+      .moments-section { margin-top: 30px; }
+      .video-scene { height: 400px; perspective: 1000px; }
+      .video-carousel { width: 220px; height: 340px; animation-duration: 32s; }
+      .video-card { width: 220px; height: 340px; background: #000; }
+      .video-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .video-card:nth-child(1) { transform: rotateY(0deg) translateZ(280px); }
+      .video-card:nth-child(2) { transform: rotateY(60deg) translateZ(280px); }
+      .video-card:nth-child(3) { transform: rotateY(120deg) translateZ(280px); }
+      .video-card:nth-child(4) { transform: rotateY(180deg) translateZ(280px); }
+      .video-card:nth-child(5) { transform: rotateY(240deg) translateZ(280px); }
+      .video-card:nth-child(6) { transform: rotateY(300deg) translateZ(280px); }
+
+      .date-note { max-width: 720px; margin: 18px auto 0; text-align: center; padding: 0 10px; }
+      .date-pill { display: inline-block; background: rgba(255,255,255,0.75); border: 1px solid rgba(232,106,122,0.25); color: var(--rose-deep); padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 500; letter-spacing: 0.3px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(90,34,48,0.06); }
+      .date-note p { font-family: 'Playfair Display', serif; font-size: 18px; line-height: 1.85; color: #6a3a46; margin-top: 14px; }
+
       /* Message card */
       .message-card {
         margin: 50px auto 10px;
@@ -444,6 +461,15 @@
         .carousel-base {
           width: 300px;
         }
+        .video-scene { height: 340px; }
+        .video-carousel { width: 180px; height: 290px; }
+        .video-card { width: 180px; height: 290px; }
+        .video-card:nth-child(1) { transform: rotateY(0deg) translateZ(220px); }
+        .video-card:nth-child(2) { transform: rotateY(60deg) translateZ(220px); }
+        .video-card:nth-child(3) { transform: rotateY(120deg) translateZ(220px); }
+        .video-card:nth-child(4) { transform: rotateY(180deg) translateZ(220px); }
+        .video-card:nth-child(5) { transform: rotateY(240deg) translateZ(220px); }
+        .video-card:nth-child(6) { transform: rotateY(300deg) translateZ(220px); }
         .message-card {
           padding: 34px 24px;
         }
@@ -483,6 +509,15 @@
         .carousel-base {
           width: 220px;
         }
+        .video-scene { height: 300px; }
+        .video-carousel { width: 150px; height: 250px; }
+        .video-card { width: 150px; height: 250px; }
+        .video-card:nth-child(1) { transform: rotateY(0deg) translateZ(180px); }
+        .video-card:nth-child(2) { transform: rotateY(60deg) translateZ(180px); }
+        .video-card:nth-child(3) { transform: rotateY(120deg) translateZ(180px); }
+        .video-card:nth-child(4) { transform: rotateY(180deg) translateZ(180px); }
+        .video-card:nth-child(5) { transform: rotateY(240deg) translateZ(180px); }
+        .video-card:nth-child(6) { transform: rotateY(300deg) translateZ(180px); }
         .message-card p {
           font-size: 16px;
         }
@@ -668,7 +703,59 @@
         </div>
       </section>
 
-      <section class="message-card">
+          <section class="gallery-section moments-section">
+      <h2 class="section-label">Yesterday’s Moments</h2>
+      <p class="section-note">Our first date &mdash; Christmas Day, December 25, 2025 &#127876; &mdash; a day I’ll always remember</p>
+
+      <div class="scene video-scene">
+        <div class="carousel video-carousel">
+          <div class="carousel-card video-card">
+            <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80">
+              <source src="https://cdn.pixabay.com/video/2024/05/25/213616_tiny.mp4" type="video/mp4">
+            </video>
+            <div class="caption">Christmas magic with you</div>
+          </div>
+          <div class="carousel-card video-card">
+            <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80">
+              <source src="https://cdn.pixabay.com/video/2025/03/29/268528_tiny.mp4" type="video/mp4">
+            </video>
+            <div class="caption">A moment I’ll keep smiling about</div>
+          </div>
+          <div class="carousel-card video-card">
+            <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=800&q=80">
+              <source src="https://cdn.pixabay.com/video/2024/05/25/213616_tiny.mp4" type="video/mp4">
+            </video>
+            <div class="caption">Our first date felt special</div>
+          </div>
+          <div class="carousel-card video-card">
+            <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=800&q=80">
+              <source src="https://cdn.pixabay.com/video/2025/03/29/268528_tiny.mp4" type="video/mp4">
+            </video>
+            <div class="caption">You + me = a really good day</div>
+          </div>
+          <div class="carousel-card video-card">
+            <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=800&q=80">
+              <source src="https://cdn.pixabay.com/video/2024/05/25/213616_tiny.mp4" type="video/mp4">
+            </video>
+            <div class="caption">So glad it was with you</div>
+          </div>
+          <div class="carousel-card video-card">
+            <video class="memory-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1529973625058-a665431328fb?auto=format&fit=crop&w=800&q=80">
+              <source src="https://cdn.pixabay.com/video/2025/03/29/268528_tiny.mp4" type="video/mp4">
+            </video>
+            <div class="caption">More memories to come, Angel</div>
+          </div>
+        </div>
+        <div class="carousel-base"></div>
+      </div>
+
+      <div class="date-note">
+        <span class="date-pill">&#128197; December 25, 2025 &bull; Christmas Day &bull; Our First Date</span>
+        <p>Yesterday was our first date, and it honestly meant a lot to me. Being with you on Christmas made it even more special. I loved every moment, Angel — and yeah, I love you.</p>
+      </div>
+    </section>
+
+<section class="message-card">
         <span class="corner tl">&#10047;</span>
         <span class="corner tr">&#10047;</span>
         <span class="corner bl">&#10047;</span>
